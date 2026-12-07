@@ -1,0 +1,1077 @@
+/* =========================================
+   MONTERREY URBAN FLOWS
+   FULL CANVAS / MAP FIRST DESIGN
+========================================= */
+
+:root {
+
+    --background: #0b1119;
+
+    --panel-background: rgba(11, 17, 25, 0.50);
+
+    --text-primary: #e1e8ed;
+
+    --text-secondary: #94a6b4;
+
+    --cyan: #5FD8ED;
+
+    --yellow: #FFF1AC;
+
+    --green: #74D9AD;
+
+    --blue: #207DA6;
+
+    --airport: #E5BD83;
+
+    --outside: #64748b;
+
+    --edge: 24px;
+
+}
+
+
+/* =========================================
+   1. LIENZO COMPLETO
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+}
+
+#map {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+
+    z-index: 0;
+
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. IDENTIDAD DEL PROYECTO
+========================================= */
+
+#project-header {
+
+    position: absolute;
+
+    top: var(--edge);
+    left: var(--edge);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    text-shadow: 0 2px 12px #000;
+
+}
+
+.eyebrow {
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+
+}
+
+#project-header h1 {
+
+    margin: 6px 0 4px;
+
+    font-size: 29px;
+
+    font-weight: 500;
+
+    letter-spacing: -1px;
+
+}
+
+#project-header p {
+
+    margin: 0;
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* =========================================
+   3. FILTROS FLOTANTES
+========================================= */
+
+#filters {
+
+    position: absolute;
+
+    top: var(--edge);
+    right: 65px;
+
+    display: flex;
+
+    gap: 6px;
+
+    z-index: 20;
+
+}
+
+#filters select,
+#filters button {
+
+    height: 34px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: rgba(11, 17, 25, 0.65);
+
+    color: var(--text-primary);
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    padding: 0 10px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(5px);
+
+}
+
+#filters select {
+
+    max-width: 210px;
+
+    color-scheme: dark;
+
+}
+
+#filters select option {
+
+    background: #111a23;
+
+    color: var(--text-primary);
+
+}
+
+#filters button {
+
+    width: 34px;
+
+    padding: 0;
+
+    font-size: 20px;
+
+}
+
+#filters select:disabled,
+#filters button:disabled {
+
+    opacity: 0.6;
+
+    cursor: default;
+
+}
+
+#filters select:focus-visible,
+#filters button:focus-visible {
+
+    outline: 1px solid var(--cyan);
+
+}
+
+
+/* =========================================
+   4. CONTROL DE CAPAS
+========================================= */
+
+#layer-control {
+
+    position: absolute;
+
+    top: 80px;
+    right: 65px;
+
+    z-index: 20;
+
+    min-width: 80px;
+
+    background: var(--panel-background);
+
+    border-radius: 4px;
+
+    font-size: 11px;
+
+    backdrop-filter: blur(5px);
+
+}
+
+#layer-control summary {
+
+    padding: 9px 12px;
+
+    cursor: pointer;
+
+    color: var(--text-secondary);
+
+}
+
+.layer-options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 6px 14px 14px;
+
+}
+
+.layer-options label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+
+}
+
+.layer-options input {
+
+    accent-color: var(--cyan);
+
+}
+
+
+/* =========================================
+   5. PANEL INFERIOR IZQUIERDO
+========================================= */
+
+#panel {
+
+    position: absolute;
+
+    top: auto;
+    right: auto;
+
+    bottom: 36px;
+    left: var(--edge);
+
+    width: 320px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+    z-index: 20;
+
+}
+
+
+/* =========================================
+   6. LEYENDA DE ACCESIBILIDAD
+========================================= */
+
+#accessibility-legend {
+
+    width: 155px;
+
+    margin: 0 0 16px 4px;
+
+    opacity: 0.50;
+
+    background: transparent;
+
+    pointer-events: none;
+
+    text-shadow: 0 1px 5px #000;
+
+}
+
+.legend-title {
+
+    font-size: 10px;
+
+    margin-bottom: 7px;
+
+}
+
+.legend-gradient {
+
+    height: 5px;
+
+    border-radius: 1px;
+
+    background: linear-gradient(
+        to right,
+        var(--yellow) 0%,
+        var(--green) 50%,
+        var(--blue) 100%
+    );
+
+}
+
+.legend-labels {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 5px;
+
+    font-size: 9px;
+
+}
+
+.airport-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 10px;
+
+    font-size: 8px;
+
+    white-space: nowrap;
+
+}
+
+.airport-symbol {
+
+    width: 18px;
+
+    border-top: 2px dotted var(--airport);
+
+}
+
+
+/* =========================================
+   7. INDICADORES METROPOLITANOS
+========================================= */
+
+#mobility-indicators {
+
+    background: var(--panel-background);
+
+    border: none;
+
+    border-radius: 5px;
+
+    backdrop-filter: blur(5px);
+
+}
+
+#mobility-indicators summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    list-style: none;
+
+    padding: 12px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+}
+
+#mobility-indicators summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+#mobility-indicators summary::after {
+
+    content: "⌃";
+
+    color: var(--text-secondary);
+
+}
+
+#mobility-indicators[open] summary::after {
+
+    content: "⌄";
+
+}
+
+.indicator-content {
+
+    padding: 2px 12px 13px;
+
+}
+
+.metrics {
+
+    display: grid;
+
+    grid-template-columns: 1.25fr 1fr 0.85fr;
+
+    gap: 10px;
+
+}
+
+.metric {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+.metric-value {
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    color: var(--cyan);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.metric-label {
+
+    font-size: 9px;
+
+    line-height: 1.4;
+
+    color: var(--text-secondary);
+
+}
+
+.sample-info {
+
+    margin-top: 14px;
+
+    font-size: 10px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* =========================================
+   8. BARRA DE COBERTURA
+========================================= */
+
+#coverage-bar {
+
+    display: flex;
+
+    height: 4px;
+
+    margin-top: 12px;
+
+    border-radius: 2px;
+
+    overflow: hidden;
+
+    background: #25313b;
+
+}
+
+#coverage-walking {
+
+    width: 0;
+
+    background: var(--blue);
+
+}
+
+#coverage-airport {
+
+    width: 0;
+
+    background: var(--airport);
+
+}
+
+#coverage-outside {
+
+    width: 0;
+
+    background: var(--outside);
+
+}
+
+.coverage-legend {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 6px;
+
+    margin-top: 7px;
+
+    font-size: 8px;
+
+    color: var(--text-secondary);
+
+}
+
+.dot {
+
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+
+    margin-right: 3px;
+
+    border-radius: 50%;
+
+}
+
+.walking {
+    background: var(--blue);
+}
+
+.airport {
+    background: var(--airport);
+}
+
+.outside {
+    background: var(--outside);
+}
+
+
+/* =========================================
+   9. INFORMACION DE CENTRALIDAD
+========================================= */
+
+#centrality-info {
+
+    position: absolute;
+
+    right: var(--edge);
+    bottom: 36px;
+
+    width: 280px;
+
+    padding: 18px;
+
+    background: rgba(11, 17, 25, 0.75);
+
+    backdrop-filter: blur(8px);
+
+    border-radius: 5px;
+
+    z-index: 25;
+
+}
+
+#close-centrality {
+
+    position: absolute;
+
+    top: 8px;
+    right: 10px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+}
+
+#centrality-ranking {
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    color: var(--cyan);
+
+}
+
+#centrality-name {
+
+    font-size: 19px;
+
+    font-weight: 500;
+
+    margin: 8px 0;
+
+}
+
+#centrality-municipality {
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+}
+
+#centrality-metrics {
+
+    margin-top: 15px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+#centrality-note {
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* =========================================
+   10. FUENTES
+========================================= */
+
+#map-source {
+
+    position: absolute;
+
+    bottom: 10px;
+    left: var(--edge);
+
+    z-index: 10;
+
+    font-size: 9px;
+
+    color: var(--text-secondary);
+
+    pointer-events: none;
+
+    text-shadow: 0 1px 5px #000;
+
+}
+
+#estado {
+
+    margin-left: 8px;
+
+    font-size: 8px;
+
+}
+
+
+/* =========================================
+   11. CONTROLES NATIVOS MAPLIBRE
+========================================= */
+
+.maplibregl-ctrl-group {
+
+    background: rgba(11, 17, 25, 0.60);
+
+    border: none;
+
+    box-shadow: none !important;
+
+    border-radius: 4px;
+
+}
+
+.maplibregl-ctrl-group button {
+
+    background-color: transparent;
+
+}
+
+.maplibregl-ctrl-group button + button {
+
+    border-top: 1px solid rgba(
+        255, 255, 255, 0.08
+    );
+
+}
+
+.maplibregl-ctrl-icon {
+
+    filter: invert(1);
+
+    opacity: 0.75;
+
+}
+
+.maplibregl-ctrl-scale {
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border-color: var(--text-secondary);
+
+    font-size: 9px;
+
+}
+
+.maplibregl-ctrl-attrib {
+
+    background: rgba(
+        11, 17, 25, 0.65
+    ) !important;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+
+}
+
+.maplibregl-ctrl-attrib a {
+
+    color: var(--text-secondary);
+
+}
+
+
+/* =========================================
+   12. ANIMACION Y SUPERFICIES
+========================================= */
+
+#od-animation-canvas,
+#isochrone-canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   13. ADAPTACION A PANTALLAS PEQUENAS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    #filters {
+
+        top: 105px;
+
+        left: var(--edge);
+
+        right: 65px;
+
+        flex-wrap: wrap;
+
+    }
+
+    #layer-control {
+
+        top: 155px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    :root {
+
+        --edge: 14px;
+
+    }
+
+    #project-header h1 {
+
+        font-size: 24px;
+
+    }
+
+    #filters {
+
+        top: 95px;
+
+        gap: 5px;
+
+    }
+
+    #filters select {
+
+        max-width: 145px;
+
+        font-size: 10px;
+
+    }
+
+    #panel {
+
+        width: min(300px, calc(100vw - 28px));
+
+        bottom: 42px;
+
+    }
+
+    #centrality-info {
+
+        width: calc(100vw - 28px);
+
+        bottom: 42px;
+
+        max-height: 40vh;
+
+        overflow-y: auto;
+
+    }
+
+    #layer-control {
+
+        top: 185px;
+
+        right: 14px;
+
+    }
+
+}
+/* =========================================
+   14. FILTRO DE TIEMPO DE VIAJE
+========================================= */
+
+#travel-time-filter {
+
+    position: relative;
+
+    background: rgba(11, 17, 25, 0.65);
+
+    border-radius: 4px;
+
+    font-size: 11px;
+
+    backdrop-filter: blur(5px);
+
+}
+
+#travel-time-filter summary {
+
+    padding: 10px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+.time-filter-content {
+
+    position: absolute;
+
+    top: 40px;
+
+    right: 0;
+
+    width: 240px;
+
+    padding: 15px;
+
+    background: rgba(11, 17, 25, 0.90);
+
+    border-radius: 5px;
+
+    backdrop-filter: blur(8px);
+
+}
+
+#travel-time-label {
+
+    color: var(--cyan);
+
+    font-size: 17px;
+
+    margin-bottom: 15px;
+
+}
+
+.time-filter-content label {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: var(--text-secondary);
+
+}
+
+.time-filter-content input[type="range"] {
+
+    width: 100%;
+
+    margin: 8px 0 15px;
+
+    accent-color: var(--cyan);
+
+    cursor: pointer;
+
+}
+
+.time-presets {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 4px;
+
+}
+
+#filters .time-presets button {
+
+    width: 100%;
+
+    height: 26px;
+
+    font-size: 10px;
+
+    background: rgba(95, 216, 237, 0.08);
+
+}
+
+#filters #reset-time {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    color: var(--text-secondary);
+
+}
+
+.time-presets button:hover {
+
+    color: var(--cyan);
+
+}
+/* JERARQUIA DE ATRACCION */
+
+.hierarchy-legend {
+
+    margin-top: 12px;
+
+}
+
+.hierarchy-gradient {
+
+    height: 5px;
+
+    border-radius: 1px;
+
+    background: linear-gradient(
+
+        to right,
+
+        rgba(116, 217, 173, 0.50),
+
+        rgba(116, 217, 173, 0.05)
+
+    );
+
+}
+/* v1.0: controles, panel y tema */
+#project-actions {position:absolute;top:80px;right:155px;z-index:21;display:flex;gap:6px;}
+#project-actions button {border:0;border-radius:4px;padding:8px 10px;background:var(--panel-background);color:var(--text-primary);font:inherit;font-size:11px;cursor:pointer;backdrop-filter:blur(6px);}
+#method-dialog {width:min(620px,92vw);max-height:85dvh;overflow:auto;background:var(--background);color:var(--text-primary);border:1px solid var(--text-secondary);border-radius:8px;padding:24px;font-size:14px;line-height:1.55;}
+#method-dialog::backdrop {background:rgba(0,0,0,.6);}
+#method-dialog a {color:var(--cyan);}
+.dialog-close {float:right;background:none;color:inherit;border:0;font-size:25px;cursor:pointer;}
+#centrality-info {max-height:65vh;overflow:auto;}
+#centrality-info[hidden] {display:none;}
+#centrality-metrics h3 {font-size:11px;color:var(--cyan);margin:12px 0 4px;}
+.centrality-metric {display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.centrality-metric span {color:var(--text-secondary);}
+.centrality-metric strong {text-align:right;white-space:nowrap;}
+:root[data-theme="light"] {--background:#f5f6f5;--panel-background:rgba(255,255,255,.82);--text-primary:#172b36;--text-secondary:#435762;--cyan:#087F9A;--airport:#A66D25;}
+[data-theme="light"] #filters select,[data-theme="light"] #filters button,[data-theme="light"] #travel-time-filter,[data-theme="light"] .time-filter-content,[data-theme="light"] #centrality-info,[data-theme="light"] .maplibregl-ctrl-group {background:rgba(255,255,255,.92);}
+[data-theme="light"] #filters select {color-scheme:light;}
+[data-theme="light"] #filters select option {background:#fff;}
+[data-theme="light"] .maplibregl-ctrl-icon {filter:none;}
+[data-theme="light"] .maplibregl-ctrl-attrib {background:rgba(255,255,255,.85)!important;}
+[data-theme="light"] #accessibility-legend {opacity:.8;}
+[data-theme="light"] #project-header {text-shadow:0 0 5px #fff;}
+@media(max-width:1200px){#filters{top:105px;left:var(--edge);right:65px;flex-wrap:wrap;}#layer-control,#project-actions{top:155px;}}
+@media(max-width:700px){#filters{top:88px;right:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}#filters select{width:100%;max-width:none;}#filters #reset-filters{width:100%;}#layer-control,#project-actions{top:210px;}#project-actions{left:var(--edge);right:auto;}#layer-control{right:48px;}#panel{bottom:38px;width:min(300px,calc(100vw - 28px));}#accessibility-legend{margin-bottom:6px;}#centrality-info{bottom:38px;left:var(--edge);right:var(--edge);width:auto;max-height:42dvh;} .time-filter-content{right:0;width:min(240px,75vw);}#map-source{max-width:65vw;font-size:9px;}}
+@media(max-height:520px){#accessibility-legend{display:none;}#centrality-info{max-height:40vh;}}
+
+/* Espacio para el filtro adicional */
+@media(min-width:1201px) and (max-width:1500px){#filters{top:105px;left:var(--edge);right:65px;flex-wrap:wrap;}#layer-control,#project-actions{top:155px;}}

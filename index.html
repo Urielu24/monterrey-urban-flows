@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Monterrey Urban Flows 2025</title>
+
+    <!-- MapLibre GL JS -->
+
+    <link
+        href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+        rel="stylesheet"
+    >
+
+    <script
+        src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js">
+    </script>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+    <!-- LIENZO CARTOGRAFICO -->
+
+    <div id="map"></div>
+
+    <!-- IDENTIDAD DEL PROYECTO -->
+
+    <header id="project-header">
+
+        <div class="eyebrow">
+            METROPOLITAN MOBILITY ANALYTICS
+        </div>
+
+        <h1>Monterrey Urban Flows 2025</h1>
+
+        <p>
+            Exploring metropolitan mobility patterns
+        </p>
+
+    </header>
+
+    <!-- FILTROS SUPERIORES -->
+
+    <section id="filters" aria-label="Filtros de movilidad">
+
+        <select id="filter-municipio" disabled>
+            <option value="all">
+                Municipio de origen
+            </option>
+        </select>
+
+        <select id="filter-centralidad" disabled>
+            <option value="all">
+                Todas las centralidades
+            </option>
+        </select>
+
+        <select id="filter-modo" disabled>
+            <option value="all">
+                Modo de transporte
+            </option>
+        </select>
+<select id="filter-motivo" aria-label="Motivo de viaje" disabled><option value="all">Todos los motivos</option></select>
+<details id="travel-time-filter">
+
+    <summary>Tiempo de viaje</summary>
+
+    <div class="time-filter-content">
+
+        <div id="travel-time-label">
+            Todos los tiempos
+        </div>
+
+        <label for="time-min">
+            Duración mínima
+        </label>
+
+        <input type="range"
+               id="time-min"
+               min="0"
+               max="180"
+               value="0"
+               step="1">
+
+        <label for="time-max">
+            Duración máxima
+        </label>
+
+        <input type="range"
+               id="time-max"
+               min="0"
+               max="180"
+               value="180"
+               step="1">
+
+        <div class="time-presets">
+
+            <button data-min="0" data-max="30">
+                0–30
+            </button>
+
+            <button data-min="30" data-max="60">
+                30–60
+            </button>
+
+            <button data-min="60" data-max="90">
+                60–90
+            </button>
+
+            <button data-min="90" data-max="all">
+                90+
+            </button>
+
+        </div>
+
+        <button id="reset-time">
+            Todos los tiempos
+        </button>
+
+    </div>
+
+</details>
+        <button id="reset-filters"
+                title="Restablecer filtros"
+                disabled>
+            ↻
+        </button>
+
+    </section>
+
+    <nav id="project-actions" aria-label="Opciones del proyecto">
+      <button id="theme-toggle" disabled aria-pressed="false">☀ Fondo claro</button>
+      <button id="method-open">Metodología</button>
+    </nav>
+    <dialog id="method-dialog" aria-labelledby="method-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+      <h2 id="method-title">Monterrey Urban Flows · v1.0</h2>
+      <p>Exploración de patrones metropolitanos de movilidad y accesibilidad peatonal potencial.</p>
+      <h3>Datos y procesamiento</h3><p>Fuente OD: Encuesta Así Vamos 2025, Cómo Vamos Nuevo León. Levantamiento: 9 de septiembre al 10 de noviembre de 2025; 4,955 viviendas entrevistadas en 51 municipios. Se analizaron 1,045 registros (1,008 lineales y 37 coincidentes). El factor de expansión representa población adulta, no viajes diarios. El nivel de confianza y los márgenes de error de la encuesta original no se extrapolan a este subconjunto ni a las centralidades.</p>
+      <h3>Centralidades y accesibilidad</h3><p>25 zonas de atracción exploratorias: 24 isócronas de 5, 10 y 15 minutos sobre una red derivada de OpenStreetMap, mediante Dijkstra, velocidad uniforme de 4.5 km/h y corredores de 50 m. La zona aeroportuaria e industrial se delimita territorialmente por restricciones de acceso; su posición 2 es una decisión cartográfica. El 45.70% del peso OD se encuentra en la unión de las zonas; 42.15% corresponde al análisis original de isócronas antes de sustituir la zona aeroportuaria.</p>
+      <h3>Interpretación y límites</h3><p>Las geometrías OD se construyeron a partir de centroides de colonias, según el autor; no representan domicilios particulares. Las curvas y partículas representan relaciones OD ponderadas, no rutas reales ni datos en tiempo real. Se excluyeron atributos socioeconómicos individuales; se conservaron únicamente variables necesarias para filtros e indicadores. La red no incorpora pendientes, demoras de cruces ni todas las restricciones de acceso. Las zonas pueden superponerse; la cobertura global cuenta cada registro una sola vez. Los filtros modifican el universo seleccionado; la cobertura de una centralidad seleccionada es 100% por construcción cuando hay registros.</p>
+      <h3>Créditos</h3><p>Desarrollo y procesamiento: elaboración propia, proyecto personal e independiente. Los resultados no son publicaciones oficiales de Cómo Vamos Nuevo León. Cartografía base: CARTO y OpenStreetMap contributors. Motor: MapLibre GL JS.</p>
+      <p><a href="https://comovamosnl.org/encuesta-asi-vamos/" target="_blank" rel="noopener">Fuente: Encuesta Así Vamos 2025</a></p>
+      <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Licencia y atribución OpenStreetMap</a></p>
+    </dialog>
+    <!-- CONTROLES DE CAPAS -->
+
+    <details id="layer-control">
+
+        <summary>Capas</summary>
+
+        <div class="layer-options">
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-lineas"
+                       checked>
+                Flujos OD
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-animacion"
+                       checked disabled>
+                Animación
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-isocronas"
+                       checked disabled>
+                Accesibilidad peatonal
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-aeropuerto"
+                       checked disabled>
+                Zona aeroportuaria
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-municipios"
+                       checked>
+                Municipios
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="toggle-colonias"
+                       >
+                Colonias
+            </label>
+            
+
+            <!-- Registros coincidentes ocultos -->
+
+            <input type="checkbox"
+                   id="toggle-puntos"
+                   hidden>
+
+        </div>
+
+    </details>
+
+    <!-- PANEL INFERIOR IZQUIERDO -->
+
+    <aside id="panel">
+
+        <!-- LEYENDA TEMPORAL -->
+
+        <section id="accessibility-legend">
+
+            <div class="legend-title">
+                Accesibilidad peatonal
+            </div>
+
+            <div class="legend-gradient"></div>
+
+            <div class="legend-labels">
+                <span>0</span>
+                <span>5</span>
+                <span>10</span>
+                <span>15 min</span>
+            </div>
+             <div class="hierarchy-legend">
+
+               <div class="legend-title">
+        Jerarquía de atracción
+             </div>
+
+             <div class="hierarchy-gradient"></div>
+
+              <div class="legend-labels">
+  
+             <span>Top 1</span>
+
+             <span>Top 25</span>
+
+        </div>
+
+     </div>
+            <div class="airport-legend">
+
+                <span class="airport-symbol"></span>
+
+                <span>Delimitación aeroportuaria</span>
+
+            </div>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <details id="mobility-indicators" open>
+
+            <summary>
+                Metropolitan mobility indicators
+            </summary>
+
+            <div class="indicator-content">
+
+                <div class="metrics">
+
+                    <div class="metric">
+
+                        <span class="metric-value"
+                              id="total-peso">—</span>
+
+                        <span class="metric-label">
+                            Factor de expansión
+                        </span>
+
+                    </div>
+
+                    <div class="metric">
+
+                        <span class="metric-value"
+                              id="total-cobertura">—</span>
+
+                        <span class="metric-label">
+                            Peso OD en zonas
+                        </span>
+
+                    </div>
+
+                    <div class="metric">
+
+                        <span class="metric-value"
+                              id="total-centralidades">—</span>
+
+                        <span class="metric-label">
+                            Zonas con registros
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="sample-info">
+
+                    <span id="total-registros">—</span>
+
+                    registros OD georreferenciados
+
+                </div>
+
+                <div id="coverage-bar">
+
+                    <div id="coverage-walking"></div>
+
+                    <div id="coverage-airport"></div>
+
+                    <div id="coverage-outside"></div>
+
+                </div>
+
+                <div class="coverage-legend">
+
+                    <span>
+                        <i class="dot walking"></i>
+                        Isócronas
+                    </span>
+
+                    <span>
+                        <i class="dot airport"></i>
+                        Aeropuerto
+                    </span>
+
+                    <span>
+                        <i class="dot outside"></i>
+                        Fuera
+                    </span>
+
+                </div>
+
+            </div>
+
+        </details>
+
+    </aside>
+
+    <!-- INFORMACION DE CENTRALIDAD -->
+
+    <section id="centrality-info" hidden>
+
+        <button id="close-centrality"
+                aria-label="Cerrar">
+            ×
+        </button>
+
+        <div id="centrality-ranking"></div>
+
+        <h2 id="centrality-name"></h2>
+
+        <div id="centrality-municipality"></div>
+
+        <div id="centrality-metrics"></div>
+
+        <p id="centrality-note"></p>
+
+    </section>
+
+    <!-- FUENTE Y ESTADO -->
+
+    <footer id="map-source">
+
+        v1.0 · Encuesta Así Vamos 2025, Cómo Vamos Nuevo León · Elaboración propia
+
+        <span id="estado">Cargando información...</span>
+
+    </footer>
+
+    <!-- MOTOR CARTOGRAFICO ACTUAL -->
+
+<script src="./js/animation.js"></script>
+<script src="./js/curves.js"></script>
+<script src="./js/filters.js"></script>
+<script src="./js/isochrones.js"></script>
+<script src="./js/centralities.js"></script>
+<script src="./js/theme.js"></script>
+<script src="./js/map.js"></script>
+
+</body>
+
+</html>

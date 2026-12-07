@@ -1,0 +1,20 @@
+{
+  "registros_totales": 1045,
+  "registros_lineales": 1008,
+  "registros_coincidentes": 37,
+  "centralidades_totales": 25,
+  "centralidades_isocrona": 24,
+  "centralidades_territoriales": 1,
+  "peso_total": 1203075.9198745,
+  "registros_cubiertos": 428,
+  "registros_fuera": 617,
+  "peso_cubierto": 549755.2515012999,
+  "peso_fuera": 653320.6683732001,
+  "cobertura_territorial_pct": 45.69580709076516,
+  "registros_superpuestos": 20,
+  "cobertura_isocronas_original_pct": 42.1505653710199,
+  "velocidad_peatonal_kmh": 4.5,
+  "tiempo_accesibilidad_min": 15,
+  "nota_aeropuerto": "Zona aeroportuaria e industrial delimitada territorialmente debido a las restricciones de acceso publico y las condiciones particulares de circulacion peatonal.",
+  "fuente": "Como Vamos Nuevo Leon"
+}
